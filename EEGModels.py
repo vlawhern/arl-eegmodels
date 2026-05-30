@@ -40,16 +40,16 @@
  distribution. 
 """
 
-from tensorflow.keras.models import Model
-from tensorflow.keras.layers import Dense, Activation, Permute, Dropout
-from tensorflow.keras.layers import Conv2D, MaxPooling2D, AveragePooling2D
-from tensorflow.keras.layers import SeparableConv2D, DepthwiseConv2D
-from tensorflow.keras.layers import BatchNormalization
-from tensorflow.keras.layers import SpatialDropout2D
-from tensorflow.keras.regularizers import l1_l2
-from tensorflow.keras.layers import Input, Flatten
-from tensorflow.keras.constraints import max_norm
-from tensorflow.keras import backend as K
+from keras.models import Model
+from keras.layers import Dense, Activation, Permute, Dropout
+from keras.layers import Conv2D, MaxPooling2D, AveragePooling2D
+from keras.layers import SeparableConv2D, DepthwiseConv2D
+from keras.layers import BatchNormalization
+from keras.layers import SpatialDropout2D
+from keras.regularizers import l1_l2
+from keras.layers import Input, Flatten
+from keras.constraints import max_norm
+from keras import backend as K
 
 
 def EEGNet(nb_classes, Chans = 64, Samples = 128, 
@@ -128,7 +128,7 @@ def EEGNet(nb_classes, Chans = 64, Samples = 128,
 
     ##################################################################
     block1       = Conv2D(F1, (1, kernLength), padding = 'same',
-                                   input_shape = (Chans, Samples, 1),
+                                   # input_shape = (Chans, Samples, 1),
                                    use_bias = False)(input1)
     block1       = BatchNormalization()(block1)
     block1       = DepthwiseConv2D((Chans, 1), use_bias = False, 
@@ -194,7 +194,7 @@ def EEGNet_SSVEP(nb_classes = 12, Chans = 8, Samples = 256,
 
     ##################################################################
     block1       = Conv2D(F1, (1, kernLength), padding = 'same',
-                                   input_shape = (Chans, Samples, 1),
+                                   # input_shape = (Chans, Samples, 1),
                                    use_bias = False)(input1)
     block1       = BatchNormalization()(block1)
     block1       = DepthwiseConv2D((Chans, 1), use_bias = False, 
@@ -250,7 +250,7 @@ def EEGNet_old(nb_classes, Chans = 64, Samples = 128, regRate = 0.0001,
 
     # start the model
     input_main   = Input((Chans, Samples))
-    layer1       = Conv2D(16, (Chans, 1), input_shape=(Chans, Samples, 1),
+    layer1       = Conv2D(16, (Chans, 1), # input_shape=(Chans, Samples, 1),
                                  kernel_regularizer = l1_l2(l1=regRate, l2=regRate))(input_main)
     layer1       = BatchNormalization()(layer1)
     layer1       = Activation('elu')(layer1)
@@ -310,7 +310,7 @@ def DeepConvNet(nb_classes, Chans = 64, Samples = 256,
     # start the model
     input_main   = Input((Chans, Samples, 1))
     block1       = Conv2D(25, (1, 5), 
-                                 input_shape=(Chans, Samples, 1),
+                                 # input_shape=(Chans, Samples, 1),
                                  kernel_constraint = max_norm(2., axis=(0,1,2)))(input_main)
     block1       = Conv2D(25, (Chans, 1),
                                  kernel_constraint = max_norm(2., axis=(0,1,2)))(block1)
@@ -384,7 +384,7 @@ def ShallowConvNet(nb_classes, Chans = 64, Samples = 128, dropoutRate = 0.5):
     # start the model
     input_main   = Input((Chans, Samples, 1))
     block1       = Conv2D(40, (1, 13), 
-                                 input_shape=(Chans, Samples, 1),
+                                 # input_shape=(Chans, Samples, 1),
                                  kernel_constraint = max_norm(2., axis=(0,1,2)))(input_main)
     block1       = Conv2D(40, (Chans, 1), use_bias=False, 
                           kernel_constraint = max_norm(2., axis=(0,1,2)))(block1)
